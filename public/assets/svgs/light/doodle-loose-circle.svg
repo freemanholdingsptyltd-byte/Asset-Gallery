@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" fill="none" role="img" aria-label="Subtle Highlight Ring">
+  <g id="highlight-ring" stroke-linecap="round">
+    <path d="M168,42 C102,38 54,68 58,104 C62,140 114,160 178,154 C242,148 272,118 264,84 C256,54 206,38 148,48" stroke="#4f46e5" stroke-opacity="0.38" stroke-width="3" />
+  </g>
+</svg>

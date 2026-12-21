@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" fill="none" role="img" aria-label="Soft Tile Backdrop">
+  <g id="rounded-tiles">
+    <rect x="78" y="52" width="68" height="68" rx="18" stroke="#60a5fa" stroke-opacity="0.28" stroke-width="1.5" />
+    <rect x="162" y="52" width="68" height="68" rx="18" fill="#818cf8" fill-opacity="0.10" />
+    <rect x="330" y="52" width="68" height="68" rx="18" fill="#60a5fa" fill-opacity="0.10" />
+    <rect x="78" y="136" width="68" height="68" rx="18" fill="#60a5fa" fill-opacity="0.16" />
+    <rect x="162" y="136" width="68" height="68" rx="18" stroke="#818cf8" stroke-opacity="0.28" stroke-width="1.5" />
+    <rect x="246" y="136" width="68" height="68" rx="18" fill="#818cf8" fill-opacity="0.10" />
+    <rect x="330" y="136" width="68" height="68" rx="18" stroke="#60a5fa" stroke-opacity="0.28" stroke-width="1.5" />
+    <rect x="162" y="220" width="68" height="68" rx="18" fill="#60a5fa" fill-opacity="0.10" />
+    <rect x="246" y="220" width="68" height="68" rx="18" fill="#818cf8" fill-opacity="0.16" />
+  </g>
+</svg>

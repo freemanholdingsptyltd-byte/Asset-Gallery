@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" fill="none" role="img" aria-label="Soft Sweep Underline">
+  <defs>
+    <linearGradient id="sweep-dark" x1="36" y1="100" x2="284" y2="100" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#60a5fa" stop-opacity="0.72" />
+      <stop offset="100%" stop-color="#818cf8" stop-opacity="0.42" />
+    </linearGradient>
+  </defs>
+  <g id="soft-sweep">
+    <path d="M40,104 C112,86 210,84 280,95 C285,96 285,103 279,104 C210,98 112,104 42,114 C35,115 34,106 40,104 Z" fill="url(#sweep-dark)" />
+  </g>
+</svg>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="Desktop &amp; Mobile">
+  <g id="icon" stroke="#3b82f6" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M33,42 H15 A5,5 0 0,1 10,37 V19 A5,5 0 0,1 15,14 H43 A5,5 0 0,1 48,19 V21" />
+    <line x1="12" y1="49" x2="31" y2="49" />
+    <rect x="39" y="25" width="15" height="25" rx="4.5" />
+    <line x1="44.5" y1="44.5" x2="48.5" y2="44.5" />
+  </g>
+</svg>

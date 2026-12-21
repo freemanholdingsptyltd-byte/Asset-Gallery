@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 180" fill="none" role="img" aria-label="Soft Single Wave">
+  <g id="wave-soft">
+    <path d="M0,104 C290,148 540,34 860,82 C1020,106 1124,90 1200,78 V180 H0 Z" fill="#3b82f6" fill-opacity="0.08" />
+    <path d="M0,122 C310,162 560,58 880,100 C1030,120 1128,104 1200,94 V180 H0 Z" fill="#4f46e5" fill-opacity="0.24" />
+  </g>
+</svg>

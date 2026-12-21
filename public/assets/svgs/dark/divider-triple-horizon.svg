@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 180" fill="none" role="img" aria-label="Triple Horizon">
+  <g id="horizon-layers">
+    <path d="M0,74 C360,124 720,24 1200,88 V180 H0 Z" fill="#60a5fa" fill-opacity="0.10" />
+    <path d="M0,104 C380,146 760,56 1200,112 V180 H0 Z" fill="#818cf8" fill-opacity="0.18" />
+    <path d="M0,134 C400,164 800,96 1200,138 V180 H0 Z" fill="#818cf8" fill-opacity="0.28" />
+  </g>
+</svg>

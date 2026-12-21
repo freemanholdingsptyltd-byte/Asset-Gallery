@@ -1,0 +1,6 @@
+{
+  "name": "TechStack Sydney SVG Gallery",
+  "description": "A minimal gallery of 20 original light and dark editable vector SVG assets crafted for the TechStack Sydney website.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

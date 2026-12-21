@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="Code Brackets">
+  <g id="icon" stroke="#3b82f6" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M22,20 L11,32 L22,44" />
+    <path d="M42,20 L53,32 L42,44" />
+    <line x1="36" y1="15" x2="28" y2="49" />
+  </g>
+</svg>

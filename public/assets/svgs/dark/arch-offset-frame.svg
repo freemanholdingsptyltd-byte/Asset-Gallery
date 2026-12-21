@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" fill="none" role="img" aria-label="Arch Offset Frame">
+  <defs>
+    <linearGradient id="arch-wash-dark" x1="100" y1="36" x2="316" y2="288" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#60a5fa" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#818cf8" stop-opacity="0.10" />
+    </linearGradient>
+  </defs>
+  <g id="offset-arch-wash">
+    <path d="M112,262 V146 A98,98 0 0,1 308,146 V262 A28,28 0 0,1 280,290 H140 A28,28 0 0,1 112,262 Z" fill="url(#arch-wash-dark)" />
+  </g>
+  <g id="primary-arch-frame">
+    <path d="M92,248 V138 A98,98 0 0,1 288,138 V248 A28,28 0 0,1 260,276 H120 A28,28 0 0,1 92,248 Z" stroke="#818cf8" stroke-opacity="0.82" stroke-width="2" stroke-linejoin="round" />
+  </g>
+</svg>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 180" fill="none" role="img" aria-label="Sweeping Curve">
+  <defs>
+    <linearGradient id="div-swp-light" x1="0" y1="180" x2="1200" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4f46e5" stop-opacity="0.24" />
+      <stop offset="100%" stop-color="#3b82f6" stop-opacity="0.14" />
+    </linearGradient>
+  </defs>
+  <g id="sweeping-curve">
+    <path d="M0,152 C200,144 300,48 600,64 C880,78 1040,124 1200,118 V180 H0 Z" fill="url(#div-swp-light)" />
+  </g>
+</svg>

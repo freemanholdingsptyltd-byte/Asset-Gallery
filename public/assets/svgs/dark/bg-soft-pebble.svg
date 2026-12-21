@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" fill="none" role="img" aria-label="Soft Pebble Wash">
+  <defs>
+    <linearGradient id="bgp-dark" x1="56" y1="44" x2="424" y2="296" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#60a5fa" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#818cf8" stop-opacity="0.10" />
+    </linearGradient>
+  </defs>
+  <g id="pebble">
+    <path d="M104,96 C152,40 268,34 348,70 C422,104 440,192 396,252 C350,312 222,308 134,276 C56,248 52,158 104,96 Z" fill="url(#bgp-dark)" />
+  </g>
+</svg>

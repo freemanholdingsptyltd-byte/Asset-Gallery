@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 300" fill="none" role="img" aria-label="Desktop &amp; Mobile Stage">
+  <g id="desktop-frame">
+    <rect x="46" y="54" width="268" height="176" rx="26" fill="#60a5fa" fill-opacity="0.10" />
+    <rect x="54" y="46" width="268" height="176" rx="26" stroke="#60a5fa" stroke-opacity="0.58" stroke-width="1.75" />
+  </g>
+  <g id="mobile-frame">
+    <rect x="282" y="84" width="112" height="174" rx="24" fill="#818cf8" fill-opacity="0.16" />
+    <rect x="274" y="76" width="112" height="174" rx="24" stroke="#818cf8" stroke-opacity="0.82" stroke-width="1.75" />
+  </g>
+</svg>

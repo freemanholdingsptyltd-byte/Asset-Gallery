@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 180" fill="none" role="img" aria-label="Gentle Arch">
+  <g id="gentle-arch">
+    <path d="M0,128 Q600,18 1200,128 V180 H0 Z" fill="#3b82f6" fill-opacity="0.08" />
+    <path d="M0,146 Q600,52 1200,146 V180 H0 Z" fill="#4f46e5" fill-opacity="0.24" />
+  </g>
+</svg>

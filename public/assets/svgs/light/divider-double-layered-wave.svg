@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 180" fill="none" role="img" aria-label="Layered Dual Wave">
+  <g id="dual-waves">
+    <path d="M0,88 C280,42 500,144 800,94 C990,62 1104,90 1200,70 V180 H0 Z" fill="#3b82f6" fill-opacity="0.14" />
+    <path d="M0,120 C240,148 500,76 800,118 C990,144 1110,112 1200,98 V180 H0 Z" fill="#4f46e5" fill-opacity="0.24" />
+  </g>
+</svg>
