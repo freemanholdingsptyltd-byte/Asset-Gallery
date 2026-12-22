@@ -6,9 +6,14 @@ import {
   type AssetCategory,
   type SvgAsset,
 } from './data/assets';
+import InteractivePage from './components/InteractivePage';
+import ComponentsPage from './components/ComponentsPage';
+import FavouriteButton from './components/FavouriteButton';
+import SavedPage from './components/SavedPage';
+import { useFavourites } from './hooks/useFavourites';
 
 type ThemeMode = 'light' | 'dark';
-type PageId = 'gallery' | 'sets';
+type PageId = 'gallery' | 'sets' | 'interactive' | 'components' | 'saved';
 
 export default function App() {
   const [theme, setTheme] = useState<ThemeMode>('light');
@@ -17,6 +22,13 @@ export default function App() {
   const [selectedAsset, setSelectedAsset] = useState<SvgAsset | null>(null);
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
   const lastTriggerRef = useRef<HTMLButtonElement | null>(null);
+  const {
+    favouriteIds,
+    isFavourite,
+    toggleFavourite,
+    clearFavourites,
+    orderedMap,
+  } = useFavourites();
 
   useEffect(() => {
     const root = document.documentElement;
@@ -81,59 +93,69 @@ export default function App() {
 
   const renderAssetCard = (asset: SvgAsset, frameClass: string, isDivider = false) => {
     const isFullSection = asset.slug.startsWith('geo-section-');
+    const liked = isFavourite(asset.slug);
     return (
-      <button
+      <div
         key={asset.slug}
-        type="button"
-        onClick={(event) => {
-          lastTriggerRef.current = event.currentTarget;
-          setSelectedAsset(asset);
-        }}
-        aria-label={`View ${asset.name} larger`}
-        className={`group flex cursor-pointer flex-col rounded-2xl text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-4 focus-visible:ring-offset-slate-50 dark:focus-visible:ring-offset-[#0b1120] ${
-          isFullSection ? 'sm:col-span-2' : ''
-        }`}
+        className={`flex flex-col ${isFullSection ? 'sm:col-span-2' : ''}`}
       >
-        <div
-          className={`flex w-full justify-center rounded-2xl border border-slate-200 bg-white group-hover:border-blue-400 dark:border-slate-800 dark:bg-slate-900/70 dark:group-hover:border-blue-500/70 ${
-            isFullSection ? 'aspect-[1200/560] items-center overflow-hidden p-0' : frameClass
-          } ${isDivider || isFullSection ? '' : 'items-center'}`}
+        <button
+          type="button"
+          onClick={(event) => {
+            lastTriggerRef.current = event.currentTarget;
+            setSelectedAsset(asset);
+          }}
+          aria-label={`View ${asset.name} larger`}
+          className="group w-full cursor-pointer rounded-2xl text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-4 focus-visible:ring-offset-slate-50 dark:focus-visible:ring-offset-[#0b1120]"
         >
-          <img
-            src={getAssetSrc(asset.slug)}
-            alt={asset.name}
-            className={
-              isDivider
-                ? 'aspect-[1200/180] w-full object-contain object-bottom'
-                : isFullSection
-                  ? 'h-full w-full object-cover'
-                  : 'h-full w-full object-contain'
-            }
+          <div
+            className={`flex w-full justify-center rounded-2xl border border-slate-200 bg-white group-hover:border-blue-400 dark:border-slate-800 dark:bg-slate-900/70 dark:group-hover:border-blue-500/70 ${
+              isFullSection ? 'aspect-[1200/560] items-center overflow-hidden p-0' : frameClass
+            } ${isDivider || isFullSection ? '' : 'items-center'}`}
+          >
+            <img
+              src={getAssetSrc(asset.slug)}
+              alt={asset.name}
+              className={
+                isDivider
+                  ? 'aspect-[1200/180] w-full object-contain object-bottom'
+                  : isFullSection
+                    ? 'h-full w-full object-cover'
+                    : 'h-full w-full object-contain'
+              }
+            />
+          </div>
+        </button>
+        <div className="mt-2.5 flex items-center justify-between gap-2">
+          <span className="truncate text-sm font-medium text-slate-700 dark:text-slate-300">
+            {asset.name}
+          </span>
+          <FavouriteButton
+            name={asset.name}
+            liked={liked}
+            onToggle={() => toggleFavourite(asset.slug)}
           />
         </div>
-        <span className="mt-3 text-sm font-medium text-slate-700 group-hover:text-slate-950 dark:text-slate-300 dark:group-hover:text-white">
-          {asset.name}
-        </span>
-      </button>
+      </div>
     );
   };
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 dark:bg-[#0b1120] dark:text-slate-100">
       <header className="border-b border-slate-200 dark:border-slate-800">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-6 px-6 py-5 sm:gap-8">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-4 sm:flex-nowrap sm:gap-8 sm:px-6 sm:py-5">
           <a
             href="#gallery"
             onClick={(event) => {
               event.preventDefault();
               setPage('gallery');
             }}
-            className="shrink-0 whitespace-nowrap text-lg font-semibold tracking-tight text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded dark:text-slate-100"
+            className="shrink-0 whitespace-nowrap rounded text-lg font-semibold tracking-tight text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:text-slate-100"
           >
             TechStack Sydney
           </a>
 
-          <nav aria-label="Pages" className="flex items-center gap-6">
+          <nav aria-label="Pages" className="order-3 flex w-full flex-wrap items-center gap-x-5 gap-y-2 border-t border-slate-200 pt-3 sm:order-none sm:w-auto sm:flex-nowrap sm:gap-6 sm:border-0 sm:pt-0 dark:border-slate-800">
             <button
               type="button"
               onClick={() => setPage('gallery')}
@@ -157,6 +179,47 @@ export default function App() {
               }`}
             >
               Asset sets
+            </button>
+            <button
+              type="button"
+              onClick={() => setPage('interactive')}
+              aria-current={page === 'interactive' ? 'page' : undefined}
+              className={`shrink-0 cursor-pointer whitespace-nowrap border-b-2 py-1 text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
+                page === 'interactive'
+                  ? 'border-blue-600 text-slate-900 dark:border-blue-400 dark:text-white'
+                  : 'border-transparent text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100'
+              }`}
+            >
+              Interactive
+            </button>
+            <button
+              type="button"
+              onClick={() => setPage('components')}
+              aria-current={page === 'components' ? 'page' : undefined}
+              className={`shrink-0 cursor-pointer whitespace-nowrap border-b-2 py-1 text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
+                page === 'components'
+                  ? 'border-blue-600 text-slate-900 dark:border-blue-400 dark:text-white'
+                  : 'border-transparent text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100'
+              }`}
+            >
+              Components
+            </button>
+            <button
+              type="button"
+              onClick={() => setPage('saved')}
+              aria-current={page === 'saved' ? 'page' : undefined}
+              className={`shrink-0 cursor-pointer whitespace-nowrap border-b-2 py-1 text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
+                page === 'saved'
+                  ? 'border-blue-600 text-slate-900 dark:border-blue-400 dark:text-white'
+                  : 'border-transparent text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100'
+              }`}
+            >
+              Saved
+              {favouriteIds.length > 0 && (
+                <span className="ml-1.5 font-mono text-xs tabular-nums text-slate-400 dark:text-slate-500">
+                  {favouriteIds.length}
+                </span>
+              )}
             </button>
           </nav>
 
@@ -187,7 +250,7 @@ export default function App() {
           <div className="grid grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
             {SVG_ASSETS.map((asset) => renderAssetCard(asset, 'aspect-[4/3] p-6'))}
           </div>
-        ) : (
+        ) : page === 'sets' ? (
           <div>
             <div
               role="tablist"
@@ -225,6 +288,35 @@ export default function App() {
               )}
             </div>
           </div>
+        ) : page === 'interactive' ? (
+          <InteractivePage
+            theme={theme}
+            isFavourite={isFavourite}
+            onToggleFavourite={toggleFavourite}
+          />
+        ) : page === 'components' ? (
+          <ComponentsPage
+            theme={theme}
+            onOpenInteractive={() => setPage('interactive')}
+            isFavourite={isFavourite}
+            onToggleFavourite={toggleFavourite}
+          />
+        ) : (
+          <SavedPage
+            theme={theme}
+            orderedMap={orderedMap}
+            favouriteIds={favouriteIds}
+            onToggleFavourite={toggleFavourite}
+            onClearFavourites={clearFavourites}
+            onPreviewSvg={(entry) =>
+              setSelectedAsset({
+                slug: entry.id,
+                name: entry.name,
+                viewBox: entry.viewBox ?? '0 0 400 300',
+              })
+            }
+            onNavigate={setPage}
+          />
         )}
       </main>
 
@@ -248,16 +340,24 @@ export default function App() {
                 {selectedAsset.name}
               </h2>
 
-              <button
-                ref={closeButtonRef}
-                type="button"
-                onClick={() => setSelectedAsset(null)}
-                aria-label="Close preview"
-                className="inline-flex min-h-10 shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg border border-slate-300 bg-slate-50 px-3.5 py-2 text-sm font-medium text-slate-900 hover:bg-slate-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700"
-              >
-                <X className="h-4 w-4" aria-hidden="true" />
-                <span>Close</span>
-              </button>
+              <div className="flex shrink-0 items-center gap-2">
+                <FavouriteButton
+                  variant="labeled"
+                  name={selectedAsset.name}
+                  liked={isFavourite(selectedAsset.slug)}
+                  onToggle={() => toggleFavourite(selectedAsset.slug)}
+                />
+                <button
+                  ref={closeButtonRef}
+                  type="button"
+                  onClick={() => setSelectedAsset(null)}
+                  aria-label="Close preview"
+                  className="inline-flex min-h-10 shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg border border-slate-300 bg-slate-50 px-3.5 py-2 text-sm font-medium text-slate-900 hover:bg-slate-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700"
+                >
+                  <X className="h-4 w-4" aria-hidden="true" />
+                  <span>Close</span>
+                </button>
+              </div>
             </div>
 
             <div

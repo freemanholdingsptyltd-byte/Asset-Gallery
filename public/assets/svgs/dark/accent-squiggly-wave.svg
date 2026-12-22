@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 120" fill="none" role="img" aria-label="Squiggly Wave Line">
+  <path
+    d="M30,60 C40,42 50,42 60,60 S80,78 90,60 S110,42 120,60 S140,78 150,60 S170,42 180,60 S200,78 210,60"
+    stroke="#a5b4fc"
+    stroke-width="11"
+    stroke-linecap="round"
+  />
+</svg>

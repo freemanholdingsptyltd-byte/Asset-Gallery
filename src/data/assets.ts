@@ -10,6 +10,14 @@ export const SVG_ASSETS: SvgAsset[] = [
   { slug: 'radial-spotlight-backdrop', name: 'Radial Spotlight Glow', viewBox: '0 0 440 300' },
   { slug: 'twin-portal-pedestal', name: 'Desktop & Mobile Stage', viewBox: '0 0 440 300' },
   { slug: 'stepped-orthogonal-path', name: 'Rounded Workflow Path', viewBox: '0 0 480 200' },
+  { slug: 'accent-dot-ring', name: 'Hollow Ring Dot', viewBox: '0 0 200 150' },
+  { slug: 'accent-dot-halo', name: 'Concentric Target Dot', viewBox: '0 0 200 150' },
+  { slug: 'accent-dot-trio', name: 'Graduated Dot Trio', viewBox: '0 0 200 150' },
+  { slug: 'accent-plus-bold', name: 'Bold Plus Sign', viewBox: '0 0 200 150' },
+  { slug: 'accent-squiggly-wave', name: 'Squiggly Wave Line', viewBox: '0 0 240 120' },
+  { slug: 'accent-cross-x', name: 'Tilted Cross Mark', viewBox: '0 0 200 150' },
+  { slug: 'accent-triangle-tilt', name: 'Tilted Triangle Accent', viewBox: '0 0 200 150' },
+  { slug: 'accent-chevron-trail', name: 'Rounded Chevron Row', viewBox: '0 0 240 120' },
 ];
 
 export type AssetCategory =

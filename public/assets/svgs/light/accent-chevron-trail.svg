@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 120" fill="none" role="img" aria-label="Rounded Chevron Row">
+  <g stroke="#a3a2d4" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M55,40 L77,60 L55,80" />
+    <path d="M91,40 L113,60 L91,80" />
+    <path d="M127,40 L149,60 L127,80" />
+    <path d="M163,40 L185,60 L163,80" />
+  </g>
+</svg>
