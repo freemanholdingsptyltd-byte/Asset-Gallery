@@ -16,19 +16,19 @@ const DEFAULT_WORDS = [
   'Access',
   'Automation',
   'Brand',
-  'Client portal',
+  'Client Portal',
   'Forms',
-  'micro-tool',
+  'Micro-Tool',
   'Solution',
-  'Text-back',
+  'Text-Back',
   'Webhook',
   'Website',
 ];
 
 export default function KineticHero({
-  leadText = 'Your custom built',
+  leadText = 'Your Custom Built',
   rollingWords = DEFAULT_WORDS,
-  description = 'Websites, automations and custom apps for small businesses',
+  description = 'Sydney-based partner to owners across Australia. We start with how your business actually runs, then recommend the fix that suits it.',
   primaryCtaLabel = 'Start a project',
   secondaryCtaLabel = 'See our work',
   onPrimaryClick,
@@ -37,10 +37,7 @@ export default function KineticHero({
 }: KineticHeroProps) {
   const wrapperRef = useRef<HTMLDivElement | null>(null);
   const heroSurfaceRef = useRef<HTMLDivElement | null>(null);
-  const [wordState, setWordState] = useState<{ active: number; prev: number | null }>({
-    active: 0,
-    prev: null,
-  });
+  const [activeIndex, setActiveIndex] = useState(0);
   const [paused, setPaused] = useState(false);
 
   // Respect prefers-reduced-motion
@@ -53,21 +50,18 @@ export default function KineticHero({
     return () => mq.removeEventListener('change', onChange);
   }, []);
 
-  // Downward rolling word interval
+  // Rolling word interval
   useEffect(() => {
     if (reducedMotion || paused || rollingWords.length <= 1) {
       return;
     }
     const timer = window.setInterval(() => {
-      setWordState((current) => ({
-        prev: current.active,
-        active: (current.active + 1) % rollingWords.length,
-      }));
+      setActiveIndex((current) => (current + 1) % rollingWords.length);
     }, 2400);
     return () => window.clearInterval(timer);
   }, [paused, reducedMotion, rollingWords.length]);
 
-  // Scroll-linked scale-down that reveals the next section's background colour
+  // Scroll-linked shrink anchored to top edge so only sides and bottom pull inward
   useEffect(() => {
     const wrapper = wrapperRef.current;
     const surface = heroSurfaceRef.current;
@@ -90,11 +84,12 @@ export default function KineticHero({
 
       const eased = 1 - Math.pow(1 - progress, 2);
       const scale = 1 - eased * 0.085;
-      const translateY = eased * 18;
-      const radius = 16 + eased * 18;
+      const bottomRadius = 16 + eased * 18;
 
-      surface.style.transform = `scale(${scale.toFixed(4)}) translate3d(0, ${translateY.toFixed(2)}px, 0)`;
-      surface.style.borderRadius = `${radius.toFixed(1)}px`;
+      // Top edge stays pinned (origin-top + zero translateY)
+      surface.style.transform = `scale(${scale.toFixed(4)})`;
+      surface.style.borderBottomLeftRadius = `${bottomRadius.toFixed(1)}px`;
+      surface.style.borderBottomRightRadius = `${bottomRadius.toFixed(1)}px`;
     };
 
     const schedule = () => {
@@ -126,12 +121,12 @@ export default function KineticHero({
         Next section surface revealed on scroll
       </div>
 
-      {/* Hero surface that physically shrinks on scroll */}
+      {/* Hero surface pinned at the top; sides and bottom draw inward on scroll */}
       <section
         ref={heroSurfaceRef}
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
-        className="relative origin-center overflow-hidden rounded-2xl border border-slate-200 bg-white will-change-transform dark:border-slate-800 dark:bg-[#0d1526]"
+        className="relative origin-top overflow-hidden rounded-2xl border border-slate-200 bg-white will-change-transform dark:border-slate-800 dark:bg-[#0d1526]"
       >
         {/* Save button quietly anchored top-right so typography stays centered */}
         {headerAction && (
@@ -142,10 +137,10 @@ export default function KineticHero({
 
         {/* Centered content */}
         <div className="relative z-10 flex flex-col items-center px-6 py-24 text-center sm:px-10 sm:py-28 lg:px-14 lg:py-32">
-          <h1 className="max-w-4xl text-4xl font-semibold tracking-tight text-slate-950 [text-wrap:balance] sm:text-5xl lg:text-6xl lg:leading-[1.08] dark:text-white">
+          <h1 className="max-w-4xl text-4xl font-semibold leading-[1.15] tracking-tight text-slate-950 [text-wrap:balance] sm:text-5xl lg:text-6xl dark:text-white">
             <span className="block">{leadText}</span>
             <span
-              className="relative mt-1 inline-grid overflow-hidden px-2 pb-1 align-bottom sm:mt-2"
+              className="relative mt-1 inline-grid px-2 py-1 align-bottom sm:mt-2"
               aria-live="polite"
             >
               {/* Invisible width reserve so layout never shifts between words */}
@@ -159,31 +154,23 @@ export default function KineticHero({
                 </span>
               ))}
 
-              {/* Animated downward-scrolling words with optical motion blur */}
+              {/* Clean in-place blur crossfade with zero clipping */}
               {rollingWords.map((word, index) => {
-                const isActive = index === wordState.active;
-                const isExiting = index === wordState.prev && !isActive;
-
-                let stateClasses = '-translate-y-[115%] opacity-0 blur-[7px]';
-                let transitionClasses = 'transition-none';
-
-                if (isActive) {
-                  stateClasses = 'translate-y-0 opacity-100 blur-0';
-                  transitionClasses = reducedMotion
-                    ? 'transition-none'
-                    : 'transition-[transform,opacity,filter] duration-[650ms] ease-[cubic-bezier(0.16,1,0.3,1)]';
-                } else if (isExiting) {
-                  stateClasses = 'translate-y-[115%] opacity-0 blur-[7px]';
-                  transitionClasses = reducedMotion
-                    ? 'transition-none'
-                    : 'transition-[transform,opacity,filter] duration-[560ms] ease-[cubic-bezier(0.4,0,0.2,1)]';
-                }
+                const isActive = index === activeIndex;
 
                 return (
                   <span
                     key={word}
                     aria-hidden={!isActive}
-                    className={`col-start-1 row-start-1 whitespace-nowrap bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent will-change-[transform,opacity,filter] dark:from-blue-400 dark:to-indigo-400 ${stateClasses} ${transitionClasses}`}
+                    className={`col-start-1 row-start-1 whitespace-nowrap bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent will-change-[opacity,filter] dark:from-blue-400 dark:to-indigo-400 ${
+                      reducedMotion
+                        ? 'transition-none'
+                        : 'transition-[opacity,filter] duration-[550ms] ease-[cubic-bezier(0.16,1,0.3,1)]'
+                    } ${
+                      isActive
+                        ? 'opacity-100 blur-0'
+                        : 'pointer-events-none opacity-0 blur-[6px]'
+                    }`}
                   >
                     {word}
                   </span>

@@ -124,20 +124,20 @@ export default function ComponentsPage({
   return (
     <div className="space-y-12 pb-16">
       <KineticHero
-        leadText="Your custom built"
+        leadText="Your Custom Built"
         rollingWords={[
           'Access',
           'Automation',
           'Brand',
-          'Client portal',
+          'Client Portal',
           'Forms',
-          'micro-tool',
+          'Micro-Tool',
           'Solution',
-          'Text-back',
+          'Text-Back',
           'Webhook',
           'Website',
         ]}
-        description="Websites, automations and custom apps for small businesses"
+        description="Sydney-based partner to owners across Australia. We start with how your business actually runs, then recommend the fix that suits it."
         primaryCtaLabel="Start a project"
         secondaryCtaLabel="See our work"
         onPrimaryClick={onOpenInteractive}
