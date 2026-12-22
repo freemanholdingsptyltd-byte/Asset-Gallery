@@ -1,6 +1,8 @@
+import { useRef } from 'react';
 import BeforeAfterCompare from './BeforeAfterCompare';
 import FavouriteButton from './FavouriteButton';
 import FeatureShowcase, { type ShowcaseItem } from './FeatureShowcase';
+import KineticHero from './KineticHero';
 import LayerBlueprint, { type BlueprintLayer } from './LayerBlueprint';
 
 interface ComponentsPageProps {
@@ -16,6 +18,7 @@ export default function ComponentsPage({
   isFavourite,
   onToggleFavourite,
 }: ComponentsPageProps) {
+  const storyDeckRef = useRef<HTMLDivElement | null>(null);
   const items: ShowcaseItem[] = [
     {
       id: 'architecture',
@@ -120,21 +123,54 @@ export default function ComponentsPage({
 
   return (
     <div className="space-y-12 pb-16">
-      <FeatureShowcase
-        kicker="Story deck"
-        title="Present an idea step by step"
-        items={items}
-        ctaLabel="Explore interactive patterns"
-        onCtaClick={onOpenInteractive}
+      <KineticHero
+        leadText="Your custom built"
+        rollingWords={[
+          'Access',
+          'Automation',
+          'Brand',
+          'Client portal',
+          'Forms',
+          'micro-tool',
+          'Solution',
+          'Text-back',
+          'Webhook',
+          'Website',
+        ]}
+        description="Websites, automations and custom apps for small businesses"
+        primaryCtaLabel="Start a project"
+        secondaryCtaLabel="See our work"
+        onPrimaryClick={onOpenInteractive}
+        onSecondaryClick={() =>
+          storyDeckRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+        }
         headerAction={
           <FavouriteButton
             variant="labeled"
-            name="Story Deck"
-            liked={isFavourite('component-feature-showcase')}
-            onToggle={() => onToggleFavourite('component-feature-showcase')}
+            name="Kinetic Hero"
+            liked={isFavourite('component-kinetic-hero')}
+            onToggle={() => onToggleFavourite('component-kinetic-hero')}
           />
         }
       />
+
+      <div ref={storyDeckRef}>
+        <FeatureShowcase
+          kicker="Story deck"
+          title="Present an idea step by step"
+          items={items}
+          ctaLabel="Explore interactive patterns"
+          onCtaClick={onOpenInteractive}
+          headerAction={
+            <FavouriteButton
+              variant="labeled"
+              name="Story Deck"
+              liked={isFavourite('component-feature-showcase')}
+              onToggle={() => onToggleFavourite('component-feature-showcase')}
+            />
+          }
+        />
+      </div>
 
       <BeforeAfterCompare
         theme={theme}

@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import { Check, Copy, Heart, Trash2 } from 'lucide-react';
+import { Check, Copy, Download, FileText, Heart, Trash2 } from 'lucide-react';
 import {
+  formatAssetMapMarkdown,
   formatAssetMapSnippet,
   type AssetMapEntry,
 } from '../data/assetMap';
@@ -10,6 +11,8 @@ interface SavedPageProps {
   theme: 'light' | 'dark';
   orderedMap: Map<string, AssetMapEntry>;
   favouriteIds: string[];
+  siteMapLocations: Record<string, string>;
+  onChangeSiteMapLocation: (id: string, value: string) => void;
   onToggleFavourite: (id: string) => void;
   onClearFavourites: () => void;
   onPreviewSvg: (entry: AssetMapEntry) => void;
@@ -20,35 +23,60 @@ export default function SavedPage({
   theme,
   orderedMap,
   favouriteIds,
+  siteMapLocations,
+  onChangeSiteMapLocation,
   onToggleFavourite,
   onClearFavourites,
   onPreviewSvg,
   onNavigate,
 }: SavedPageProps) {
-  const [copied, setCopied] = useState(false);
+  const [copiedCode, setCopiedCode] = useState(false);
+  const [copiedMd, setCopiedMd] = useState(false);
 
   const orderedItems = Array.from(orderedMap.values());
   const likedItems = orderedItems.filter((item) => item.liked);
 
-  const handleCopySnippet = async () => {
-    const snippet = formatAssetMapSnippet(favouriteIds);
+  const copyText = async (text: string, onSuccess: () => void) => {
     try {
-      await navigator.clipboard.writeText(snippet);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2000);
+      await navigator.clipboard.writeText(text);
     } catch {
-      // Fallback for restricted clipboard permissions
       const textarea = document.createElement('textarea');
-      textarea.value = snippet;
+      textarea.value = text;
       textarea.style.position = 'fixed';
       textarea.style.opacity = '0';
       document.body.appendChild(textarea);
       textarea.select();
       document.execCommand('copy');
       document.body.removeChild(textarea);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2000);
     }
+    onSuccess();
+  };
+
+  const handleCopySnippet = () => {
+    void copyText(formatAssetMapSnippet(favouriteIds), () => {
+      setCopiedCode(true);
+      window.setTimeout(() => setCopiedCode(false), 2000);
+    });
+  };
+
+  const handleCopyMarkdown = () => {
+    void copyText(formatAssetMapMarkdown(favouriteIds, siteMapLocations), () => {
+      setCopiedMd(true);
+      window.setTimeout(() => setCopiedMd(false), 2000);
+    });
+  };
+
+  const handleDownloadMarkdown = () => {
+    const markdown = formatAssetMapMarkdown(favouriteIds, siteMapLocations);
+    const blob = new Blob([markdown], { type: 'text/markdown;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'techstack-sydney-asset-map.md';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
   };
 
   const getTargetPage = (
@@ -62,7 +90,7 @@ export default function SavedPage({
 
   return (
     <div className="space-y-12 pb-16">
-      <section className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
+      <section className="flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
         <div className="max-w-xl">
           <h1 className="text-2xl font-semibold tracking-tight text-slate-900 [text-wrap:balance] dark:text-slate-100 sm:text-3xl">
             Saved &amp; asset map
@@ -75,13 +103,40 @@ export default function SavedPage({
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
+            onClick={handleDownloadMarkdown}
+            className="inline-flex min-h-10 cursor-pointer items-center gap-2 whitespace-nowrap rounded-lg bg-slate-900 px-3.5 py-2 text-xs font-medium text-white transition-colors hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:bg-blue-600 dark:hover:bg-blue-500"
+          >
+            <Download className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Export Markdown</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={handleCopyMarkdown}
+            className="inline-flex min-h-10 cursor-pointer items-center gap-2 whitespace-nowrap rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-medium text-slate-800 transition-colors hover:border-slate-300 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800"
+          >
+            {copiedMd ? (
+              <>
+                <Check className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
+                <span>Copied MD</span>
+              </>
+            ) : (
+              <>
+                <FileText className="h-3.5 w-3.5 text-slate-500 dark:text-slate-400" aria-hidden="true" />
+                <span>Copy MD</span>
+              </>
+            )}
+          </button>
+
+          <button
+            type="button"
             onClick={handleCopySnippet}
             className="inline-flex min-h-10 cursor-pointer items-center gap-2 whitespace-nowrap rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-medium text-slate-800 transition-colors hover:border-slate-300 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800"
           >
-            {copied ? (
+            {copiedCode ? (
               <>
                 <Check className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
-                <span>Copied map</span>
+                <span>Copied code map</span>
               </>
             ) : (
               <>
@@ -172,8 +227,8 @@ export default function SavedPage({
                         <p className="text-base font-semibold text-slate-900 dark:text-slate-100">
                           {entry.name}
                         </p>
-                        <p className="mt-1 font-mono text-[11px] text-slate-400 dark:text-slate-500">
-                          {entry.file}
+                        <p className="mt-1 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+                          {entry.description}
                         </p>
                       </div>
                     </button>
@@ -209,7 +264,7 @@ export default function SavedPage({
               Complete asset map
             </h2>
             <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-              Mirrors <code className="font-mono text-[11px]">src/data/assetMap.ts</code> — liked entries stay at the top.
+              Mirrors <code className="font-mono text-[11px]">src/data/assetMap.ts</code> — add optional site map locations before exporting Markdown.
             </p>
           </div>
           <span className="shrink-0 font-mono text-xs tabular-nums text-slate-400 dark:text-slate-500">
@@ -221,33 +276,48 @@ export default function SavedPage({
           {orderedItems.map((entry, index) => (
             <div
               key={entry.id}
-              className={`flex items-center gap-3 px-6 py-3 sm:gap-4 sm:px-8 ${
+              className={`flex flex-col gap-3 px-6 py-3.5 sm:flex-row sm:items-center sm:gap-4 sm:px-8 ${
                 entry.liked ? 'bg-rose-50/40 dark:bg-rose-500/5' : ''
               }`}
             >
-              <span className="w-6 shrink-0 font-mono text-xs tabular-nums text-slate-400 dark:text-slate-500">
-                {String(index + 1).padStart(2, '0')}
-              </span>
+              <div className="flex min-w-0 flex-1 items-start gap-3 sm:items-center sm:gap-4">
+                <span className="mt-0.5 w-6 shrink-0 font-mono text-xs tabular-nums text-slate-400 dark:text-slate-500 sm:mt-0">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
 
-              <div className="min-w-0 flex-1">
-                <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
-                  <span className="truncate text-sm font-medium text-slate-900 dark:text-slate-100">
-                    {entry.name}
-                  </span>
-                  <span className="text-xs text-slate-400 dark:text-slate-500">
-                    {entry.categoryLabel}
-                  </span>
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
+                    <span className="truncate text-sm font-medium text-slate-900 dark:text-slate-100">
+                      {entry.name}
+                    </span>
+                    <span className="text-xs text-slate-400 dark:text-slate-500">
+                      {entry.categoryLabel}
+                    </span>
+                  </div>
+                  <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+                    {entry.description}
+                  </p>
                 </div>
-                <p className="mt-0.5 truncate font-mono text-[11px] text-slate-400 dark:text-slate-500">
-                  {entry.file}
-                </p>
               </div>
 
-              <FavouriteButton
-                name={entry.name}
-                liked={entry.liked}
-                onToggle={() => onToggleFavourite(entry.id)}
-              />
+              <div className="flex items-center gap-2 pl-9 sm:pl-0">
+                <input
+                  type="text"
+                  value={siteMapLocations[entry.id] ?? ''}
+                  onChange={(event) =>
+                    onChangeSiteMapLocation(entry.id, event.target.value)
+                  }
+                  placeholder="Site map location"
+                  aria-label={`Site map location for ${entry.name}`}
+                  className="h-8 w-full min-w-0 rounded-lg border border-slate-200 bg-slate-50 px-2.5 text-xs text-slate-800 placeholder:text-slate-400 focus:border-blue-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 sm:w-44 dark:border-slate-700 dark:bg-[#0b1120] dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-blue-400 dark:focus:bg-[#0b1120]"
+                />
+
+                <FavouriteButton
+                  name={entry.name}
+                  liked={entry.liked}
+                  onToggle={() => onToggleFavourite(entry.id)}
+                />
+              </div>
             </div>
           ))}
         </div>

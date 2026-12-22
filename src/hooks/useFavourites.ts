@@ -6,6 +6,7 @@ import {
 } from '../data/assetMap';
 
 const STORAGE_KEY = 'techstack-sydney-favourites';
+const LOCATIONS_STORAGE_KEY = 'techstack-sydney-sitemap-locations';
 
 function readInitialFavourites(): string[] {
   try {
@@ -23,8 +24,30 @@ function readInitialFavourites(): string[] {
   return [...INITIAL_FAVOURITE_IDS];
 }
 
+function readInitialLocations(): Record<string, string> {
+  try {
+    const raw = window.localStorage.getItem(LOCATIONS_STORAGE_KEY);
+    if (!raw) return {};
+    const parsed: unknown = JSON.parse(raw);
+    if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+      const clean: Record<string, string> = {};
+      for (const [key, value] of Object.entries(parsed)) {
+        if (typeof value === 'string') {
+          clean[key] = value;
+        }
+      }
+      return clean;
+    }
+  } catch {
+    // Ignore storage read errors in restricted iframe contexts.
+  }
+  return {};
+}
+
 export function useFavourites() {
   const [favouriteIds, setFavouriteIds] = useState<string[]>(readInitialFavourites);
+  const [siteMapLocations, setSiteMapLocations] =
+    useState<Record<string, string>>(readInitialLocations);
 
   useEffect(() => {
     try {
@@ -33,6 +56,17 @@ export function useFavourites() {
       // Ignore storage write errors in restricted iframe contexts.
     }
   }, [favouriteIds]);
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(
+        LOCATIONS_STORAGE_KEY,
+        JSON.stringify(siteMapLocations)
+      );
+    } catch {
+      // Ignore storage write errors in restricted iframe contexts.
+    }
+  }, [siteMapLocations]);
 
   const favouriteSet = useMemo(() => new Set(favouriteIds), [favouriteIds]);
 
@@ -53,6 +87,13 @@ export function useFavourites() {
     setFavouriteIds([]);
   }, []);
 
+  const setSiteMapLocation = useCallback((id: string, value: string) => {
+    setSiteMapLocations((current) => ({
+      ...current,
+      [id]: value,
+    }));
+  }, []);
+
   const orderedMap: Map<string, AssetMapEntry> = useMemo(
     () => buildOrderedAssetMap(favouriteIds),
     [favouriteIds]
@@ -64,6 +105,8 @@ export function useFavourites() {
     isFavourite,
     toggleFavourite,
     clearFavourites,
+    siteMapLocations,
+    setSiteMapLocation,
     orderedMap,
   };
 }

@@ -27,6 +27,8 @@ export default function App() {
     isFavourite,
     toggleFavourite,
     clearFavourites,
+    siteMapLocations,
+    setSiteMapLocation,
     orderedMap,
   } = useFavourites();
 
@@ -306,6 +308,8 @@ export default function App() {
             theme={theme}
             orderedMap={orderedMap}
             favouriteIds={favouriteIds}
+            siteMapLocations={siteMapLocations}
+            onChangeSiteMapLocation={setSiteMapLocation}
             onToggleFavourite={toggleFavourite}
             onClearFavourites={clearFavourites}
             onPreviewSvg={(entry) =>
